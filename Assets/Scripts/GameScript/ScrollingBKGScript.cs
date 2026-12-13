@@ -9,7 +9,6 @@ public class ScrollingBKGScript : MonoBehaviour
     private float offset;
     private Material mat;
 
-    [SerializeField]
     // private Renderer bgRenderer;
 
     void Start() {

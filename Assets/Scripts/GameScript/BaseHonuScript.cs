@@ -12,18 +12,33 @@ public class BaseHonuScript : MonoBehaviour
     public bool IsAlive = true;
     float verticalMove = 0f;
 
-    // public Animator animator;
+    private Camera gameCamera;
+    private Collider2D honuCollider;
 
-    // Start is called before the first frame update
     void Start()
     {
-        
+        gameCamera = Camera.main;
+        honuCollider = GetComponent<Collider2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && IsAlive)
+        if (!IsAlive)
+            return;
+
+        if (gameCamera != null && honuCollider != null)
+        {
+            Bounds bounds = honuCollider.bounds;
+            if (gameCamera.WorldToViewportPoint(bounds.max).y < 0f ||
+                gameCamera.WorldToViewportPoint(bounds.min).y > 1f)
+            {
+                EndRun();
+                return;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             BaseHonuRigidBody.velocity = Vector2.up * SwimPower;
             verticalMove = 1;
@@ -33,12 +48,20 @@ public class BaseHonuScript : MonoBehaviour
             verticalMove = 0;
         }
         animator.SetFloat("Speed", verticalMove);
-        // if (transform.position.y > 17 || transform.position.y < -17 )  // off the screen 
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-     GameLogic.gameOver();
-     IsAlive = false;
+        EndRun();
+    }
+
+    private void EndRun()
+    {
+        if (!IsAlive)
+            return;
+
+        IsAlive = false;
+        animator.SetFloat("Speed", 0f);
+        GameLogic.gameOver();
     }
 }
