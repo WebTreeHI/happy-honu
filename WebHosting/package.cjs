@@ -1,0 +1,51 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const { pipeline } = require('node:stream/promises');
+const { createReadStream, createWriteStream } = require('node:fs');
+
+async function packageBuild() {
+  const [exportPath, outputPath] = process.argv.slice(2);
+  if (!exportPath || !outputPath) {
+    throw new Error('Usage: node WebHosting/package.cjs <Unity WebGL export> <static output directory>');
+  }
+  const source = path.resolve(exportPath);
+  const destination = path.resolve(outputPath);
+  if (source === destination || destination.startsWith(source + path.sep) ||
+      source.startsWith(destination + path.sep)) {
+    throw new Error('Use separate directories for the Unity export and static output.');
+  }
+
+  const build = path.join(source, 'Build');
+  const outputBuild = path.join(destination, 'Build');
+  await fs.mkdir(outputBuild, { recursive: true });
+  const sourceNames = await fs.readdir(build);
+  const loader = sourceNames.find(name => name.endsWith('.loader.js'));
+  if (!loader) throw new Error('The export has no Unity WebGL loader.');
+  const buildName = loader.slice(0, -'.loader.js'.length);
+  for (const extension of ['loader.js', 'data', 'framework.js', 'wasm']) {
+    const name = buildName + '.' + extension;
+    const found = [name, name + '.br', name + '.gz'].find(file => sourceNames.includes(file));
+    if (!found) throw new Error('Missing Unity build asset: ' + name);
+    const input = path.join(build, found);
+    const output = path.join(outputBuild, name);
+    const decoder = found.endsWith('.br') ? zlib.createBrotliDecompress() :
+      found.endsWith('.gz') ? zlib.createGunzip() : null;
+    if (decoder) await pipeline(createReadStream(input), decoder, createWriteStream(output));
+    else await fs.copyFile(input, output);
+  }
+
+  const templateData = path.join(destination, 'TemplateData');
+  await fs.cp(path.join(source, 'TemplateData'), templateData, { recursive: true });
+  await fs.copyFile(path.join(__dirname, 'mobile-intro.css'), path.join(templateData, 'mobile-intro.css'));
+  const art = path.join(__dirname, '..', 'Assets', 'GameAssets', 'Other');
+  await fs.copyFile(path.join(art, 'hawaiian-green-sea-turtle.png'), path.join(templateData, 'honu.png'));
+  for (const icon of ['github.png', 'twitta.png']) {
+    await fs.copyFile(path.join(art, icon), path.join(templateData, icon));
+  }
+  const html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
+  await fs.writeFile(path.join(destination, 'index.html'), html.replaceAll('honu-menu-build.', () => buildName + '.'));
+  console.log('Static site written to ' + destination);
+}
+
+packageBuild().catch(error => { console.error(error.message); process.exitCode = 1; });

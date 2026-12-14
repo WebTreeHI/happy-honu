@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
 using UnityEngine.UI; //to refer to score Text variable
 using UnityEngine.SceneManagement; //to refer to the restart button
 
@@ -50,9 +53,19 @@ public class GameLogicScript : MonoBehaviour
     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
   }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+  [DllImport("__Internal")]
+  private static extern void HappyHonuShowOpeningScreen();
+#endif
+
   public void returnToMainMenu()
   {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    var loadMenu = SceneManager.LoadSceneAsync("StartScene");
+    loadMenu.completed += _ => HappyHonuShowOpeningScreen();
+#else
     SceneManager.LoadScene("StartScene");
+#endif
   }
 
   public void gameOver()
