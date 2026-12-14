@@ -19,6 +19,7 @@ public class BaseHonuScript : MonoBehaviour
     {
         gameCamera = Camera.main;
         honuCollider = GetComponent<Collider2D>();
+        BaseHonuRigidBody.simulated = false;
     }
 
     // Update is called once per frame
@@ -26,6 +27,16 @@ public class BaseHonuScript : MonoBehaviour
     {
         if (!IsAlive)
             return;
+
+        bool swimPressed = Input.GetKeyDown(KeyCode.Space);
+        if (!GameLogic.HasStarted)
+        {
+            if (!swimPressed)
+                return;
+
+            GameLogic.StartRun();
+            BaseHonuRigidBody.simulated = true;
+        }
 
         if (gameCamera != null && honuCollider != null)
         {
@@ -38,7 +49,7 @@ public class BaseHonuScript : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (swimPressed)
         {
             BaseHonuRigidBody.velocity = Vector2.up * SwimPower;
             verticalMove = 1;

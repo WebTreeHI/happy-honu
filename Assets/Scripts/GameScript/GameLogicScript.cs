@@ -11,12 +11,23 @@ public class GameLogicScript : MonoBehaviour
   public GameObject GameOverState;
   public AudioSource happyBellSFX;
 
+  [SerializeField] private GameObject swimPrompt;
+  [SerializeField] private ObstacleSpawnerScript obstacleSpawner;
+
+  public bool HasStarted { get; private set; }
   private bool runEnded;
+
+  public void StartRun()
+  {
+    HasStarted = true;
+    swimPrompt.SetActive(false);
+    obstacleSpawner.enabled = true;
+  }
 
   [ContextMenu("Increase Score")]
   public void addScore(int scoreToAdd)
   {
-    if (runEnded)
+    if (!HasStarted || runEnded)
       return;
 
     playerScore = playerScore + scoreToAdd;
@@ -35,9 +46,7 @@ public class GameLogicScript : MonoBehaviour
       return;
 
     runEnded = true;
-    var spawner = FindObjectOfType<ObstacleSpawnerScript>();
-    if (spawner != null)
-      spawner.enabled = false;
+    obstacleSpawner.enabled = false;
 
     GameOverState.SetActive(true);
   }
