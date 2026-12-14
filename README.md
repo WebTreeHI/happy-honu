@@ -6,6 +6,9 @@ We've taken heavy inspiration from Flappy Bird, but we've decided to give it a H
 
 We hope you enjoy!😀
 
+### How to play:
+To make the Honu (sea turtle) swim forward, use the space bar (desktop) or tap by touch (mobile) and avoid the coral and jellyfish.
+
 ### 🕸 Happy Honu is a game that we created in Unity, which uses the Thirdweb SDK to connect to wallets and interact with contracts on the blockchain.
 
 📖 It's open source! Fork this repo!
@@ -13,7 +16,7 @@ We hope you enjoy!😀
 🐱‍💻 This project was created for the Thirdweb "Ready Player 3" Hackathon.
 
 ### 🏫 Our Team consisted of:
- - [Cracka](https://github.com/abasedape) - UI design, character and environment design. 
+ - [Cracka] - UI design, character and environment design.
  - [Kanti](https://github.com/CryptoKnyte) - Project management, game asset design, scenario.gg for background assets. [twitter](https://twitter.com/bigbro_kanti)
  - [Hapadev](https://github.com/jennyriess) - Test and Deploy, Thirdweb SDK and support, and doc submission. 
  - [Haunani](https://github.com/haunanipao) - Main developer in Unity and c# scripting, Thirdweb SDK and wallet/NFT connection. [twitter](https://twitter.com/HaunaniPao)
@@ -26,10 +29,9 @@ We hope you enjoy!😀
 - Allows user to sign transactions within our game and call functions within our contracts.
 
   
-### How to play:
-Use the space bar to swim and avoid the coral.
 
-### Future possibles updates:
+
+### Other feature ideas:
 - Erc20 token as score
 - Create in game marketplace for purchasing addition items and nfts with ERC20 tokens.
 - Lootbox system.
