@@ -13,9 +13,9 @@ We hope you enjoy!😀
 🐱‍💻 This project was created for the Thirdweb "Ready Player 3" Hackathon.
 
 ### 🏫 Our Team consisted of:
- - [Cracka](https://github.com/abasedape) - UI design, character and environment design. [twitter](https://twitter.com/abasedape)
+ - [Cracka](https://github.com/abasedape) - UI design, character and environment design. 
  - [Kanti](https://github.com/CryptoKnyte) - Project management, game asset design, scenario.gg for background assets. [twitter](https://twitter.com/bigbro_kanti)
- - [Hapadev](https://github.com/jennyriess) - Test and Deploy, Thirdweb SDK and support, and doc submission. [twitter](https://twitter.com/thehapadev)
+ - [Hapadev](https://github.com/jennyriess) - Test and Deploy, Thirdweb SDK and support, and doc submission. 
  - [Haunani](https://github.com/haunanipao) - Main developer in Unity and c# scripting, Thirdweb SDK and wallet/NFT connection. [twitter](https://twitter.com/HaunaniPao)
  - [TalonDragon000](https://github.com/TalonDragon000) - Character design, project management and vibes checker. [twitter](https://twitter.com/talondragon000)
  - [Watase](https://github.com/watase-eth) - Thirdweb advisor and mentor. [twitter](https://twitter.com/watase_eth)
