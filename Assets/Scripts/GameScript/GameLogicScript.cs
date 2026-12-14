@@ -13,9 +13,19 @@ public class GameLogicScript : MonoBehaviour
 
   [SerializeField] private GameObject swimPrompt;
   [SerializeField] private ObstacleSpawnerScript obstacleSpawner;
+  [SerializeField] private TMPro.TextMeshProUGUI bestScoreText;
+
+  private const string BestScoreKey = "HappyHonu.BestScore";
+  private int bestScore;
 
   public bool HasStarted { get; private set; }
   private bool runEnded;
+
+  private void Awake()
+  {
+    bestScore = PlayerPrefs.GetInt(BestScoreKey, 0);
+    bestScoreText.text = $"Best: {bestScore}";
+  }
 
   public void StartRun()
   {
@@ -40,6 +50,11 @@ public class GameLogicScript : MonoBehaviour
     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
   }
 
+  public void returnToMainMenu()
+  {
+    SceneManager.LoadScene("StartScene");
+  }
+
   public void gameOver()
   {
     if (runEnded)
@@ -47,6 +62,14 @@ public class GameLogicScript : MonoBehaviour
 
     runEnded = true;
     obstacleSpawner.enabled = false;
+
+    if (playerScore > bestScore)
+    {
+      bestScore = playerScore;
+      bestScoreText.text = $"Best: {bestScore}";
+      PlayerPrefs.SetInt(BestScoreKey, bestScore);
+      PlayerPrefs.Save();
+    }
 
     GameOverState.SetActive(true);
   }

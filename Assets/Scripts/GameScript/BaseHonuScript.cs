@@ -28,7 +28,7 @@ public class BaseHonuScript : MonoBehaviour
         if (!IsAlive)
             return;
 
-        bool swimPressed = Input.GetKeyDown(KeyCode.Space);
+        bool swimPressed = SwimPressed();
         if (!GameLogic.HasStarted)
         {
             if (!swimPressed)
@@ -59,6 +59,23 @@ public class BaseHonuScript : MonoBehaviour
             verticalMove = 0;
         }
         animator.SetFloat("Speed", verticalMove);
+    }
+
+    private static bool SwimPressed()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+            return true;
+
+        if (Input.touchCount == 0)
+            return Input.GetMouseButtonDown(0);
+
+        for (int index = 0; index < Input.touchCount; index++)
+        {
+            if (Input.GetTouch(index).phase == TouchPhase.Began)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
