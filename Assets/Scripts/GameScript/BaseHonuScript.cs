@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BaseHonuScript : MonoBehaviour
@@ -22,7 +20,6 @@ public class BaseHonuScript : MonoBehaviour
         BaseHonuRigidBody.simulated = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!IsAlive || Time.timeScale == 0f)

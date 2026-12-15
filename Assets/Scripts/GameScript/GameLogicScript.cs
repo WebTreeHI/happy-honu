@@ -1,11 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 #if UNITY_WEBGL && !UNITY_EDITOR
 using System.Runtime.InteropServices;
 #endif
-using UnityEngine.UI; //to refer to score Text variable
-using UnityEngine.SceneManagement; //to refer to the restart button
+using UnityEngine.SceneManagement;
 
 public class GameLogicScript : MonoBehaviour
 {
@@ -123,8 +120,9 @@ public class GameLogicScript : MonoBehaviour
       PlayerPrefs.Save();
     }
 
-    GameOverState.SetActive(true);
-    UpdateWebDisplay();
+    // The browser owns the results card. Keep Unity UI for Editor and standalone play.
+    if (!UpdateWebDisplay())
+      GameOverState.SetActive(true);
   }
 
 }

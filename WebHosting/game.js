@@ -1,13 +1,14 @@
 function setupGameControls(unity) {
   const byId = id => document.getElementById(id);
+  const gameCanvas = byId("unity-canvas"), gameContainer = byId("unity-container");
   const hud = byId("game-hud"), dialog = byId("break-menu");
   const pause = byId("pause"), sound = byId("sound");
   const menu = document.querySelector(".game-controls .menu-link");
   const results = byId("results"), again = byId("again");
   function showResults(ended) {
     results.hidden = !ended;
-    byId("unity-canvas").inert = ended;
-    byId("unity-container").classList.toggle("round-ended", ended);
+    gameCanvas.inert = ended;
+    gameContainer.classList.toggle("round-ended", ended);
     if (ended) {
       if (dialog.open) dialog.close();
       again.disabled = false;
@@ -32,21 +33,21 @@ function setupGameControls(unity) {
     muted = !muted;
     updateSound();
     try { localStorage.setItem("honu-muted", String(muted)); } catch {}
-    byId("unity-canvas").focus();
+    gameCanvas.focus();
   };
   window.addEventListener("happy-honu:state", ({detail}) => {
     if (hud.hidden) requestAnimationFrame(updateSound);
     hud.hidden = menu.disabled = false;
     pause.disabled = !!detail.ended;
-    byId("score").textContent = detail.score;
-    byId("best").textContent = detail.best;
-    byId("final-score").textContent = detail.score;
-    byId("final-best").textContent = detail.best;
+    for (const prefix of ["", "final-"]) {
+      byId(prefix + "score").textContent = detail.score;
+      byId(prefix + "best").textContent = detail.best;
+    }
     const replaying = !results.hidden && !detail.ended;
     showResults(detail.ended);
-    if (replaying) byId("unity-canvas").focus();
+    if (replaying) gameCanvas.focus();
     byId("swim-tip").hidden = detail.started || detail.ended;
-    byId("swim-action").textContent = document.querySelector(".unity-mobile") ? "Tap" : "Press Space, click, or tap";
+    byId("swim-action").textContent = gameContainer.classList.contains("unity-mobile") ? "Tap" : "Press Space, click, or tap";
   });
   window.addEventListener("happy-honu:main-menu", () => {
     showResults(false);
@@ -58,7 +59,7 @@ function setupGameControls(unity) {
     if (dialog.open) {
       dialog.close();
       send("SetPaused", 0);
-      byId("unity-canvas").focus();
+      gameCanvas.focus();
     } else {
       send("SetPaused", 1);
       dialog.showModal();
@@ -86,7 +87,7 @@ function setupGameControls(unity) {
   full.hidden = !document.fullscreenEnabled;
   full.onclick = async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await byId("unity-container").requestFullscreen();
-    byId("unity-canvas").focus();
+    else await gameContainer.requestFullscreen();
+    gameCanvas.focus();
   };
 }

@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
+using Thirdweb;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Thirdweb;
 
 public class StartScreenScript : MonoBehaviour
 {
@@ -11,37 +9,30 @@ public class StartScreenScript : MonoBehaviour
     public GameObject StartGameState;
     public GameObject ClaimNFTState;
     public GameObject LoadingState;
-     
-    // Game Access 1155 token contract address on Thirdweb
-    string nftAddress = "0xf64a54dBe974cd18271812dEF269700C33F1C6f7";
-    string nftTokenID = "0";
-    int claimHowMany = 1;
-    string address; // for user's wallet address detection
-    Contract contract; // NFT contract
 
+    // Legacy Unity wallet flow only. The web homepage handles its own sign-in.
+    private const string NftAddress = "0xf64a54dBe974cd18271812dEF269700C33F1C6f7";
+    private const string TokenId = "0";
+    private string address;
+    private Contract contract;
+    private Contract AccessContract => contract ?? (contract = ThirdwebManager.Instance.SDK.GetContract(NftAddress));
 
-    // Start is called before the first frame update
     void Start()
     {
-        
-        //pass contract address and set all the initial states and show the DisconnectedState at beginning.
-        
-        contract = ThirdwebManager.Instance.SDK.GetContract(nftAddress);
-        ConnectedState.SetActive(false);
-        DisconnectedState.SetActive(true);
-        StartGameState.SetActive(false);
-        ClaimNFTState.SetActive(false);
-        LoadingState.SetActive(false);
-        
+        DisconnectWallet();
     }
-  public async void ConnectWallet()
+
+    public void StartGame()
     {
-        //get the wallet address
+        SceneManager.LoadScene("GameScene");
+    }
+
+    // Keep public callback names intact for serialized Unity events.
+    public async void ConnectWallet()
+    {
         address = await ThirdwebManager.Instance.SDK.wallet.Connect();
         ConnectedState.SetActive(true);
         DisconnectedState.SetActive(false);
-
-        //check the wallet balance
         WalletNFTBalance();
     }
 
@@ -49,46 +40,41 @@ public class StartScreenScript : MonoBehaviour
     {
         ConnectedState.SetActive(false);
         DisconnectedState.SetActive(true);
-    }
-   public async void WalletNFTBalance()
-    {
-      var walletBalance = await contract.ERC1155.BalanceOf(address, nftTokenID);
-      var walletBalanceInt = int.Parse(walletBalance);
-
-      if (walletBalanceInt > 0)
-      {
-        StartGameState.SetActive(true);
-        ClaimNFTState.SetActive(false);
-      }
-      else
-      {
         StartGameState.SetActive(false);
-        ClaimNFTState.SetActive(true);
-      }
+        ClaimNFTState.SetActive(false);
+        LoadingState.SetActive(false);
+    }
+
+    public async void WalletNFTBalance()
+    {
+        var balance = await AccessContract.ERC1155.BalanceOf(address, TokenId);
+        bool hasAccess = int.Parse(balance) > 0;
+        StartGameState.SetActive(hasAccess);
+        ClaimNFTState.SetActive(!hasAccess);
     }
 
     public async void ClaimNFT()
     {
-      ClaimNFTState.SetActive(false);
-      LoadingState.SetActive(true);  // Something to look at while you wait to claim the NFT, probably should add a timer or visual indicator if there's a stall for over a minute.
-
-      var claimNFT = await contract.ERC1155.Claim(nftTokenID, claimHowMany);
-
-      if (claimNFT.isSuccessful())
-      {
-        LoadingState.SetActive(false);
-        WalletNFTBalance();
-      }
-      else
-      {
-        Debug.Log("Failed to claim NFT!");
-      }
+        ClaimNFTState.SetActive(false);
+        LoadingState.SetActive(true);
+        bool claimed = false;
+        try
+        {
+            var result = await AccessContract.ERC1155.Claim(TokenId, 1);
+            claimed = result.isSuccessful();
+            if (claimed)
+                WalletNFTBalance();
+            else
+                Debug.LogWarning("Failed to claim NFT.");
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error);
+        }
+        finally
+        {
+            LoadingState.SetActive(false);
+            ClaimNFTState.SetActive(!claimed);
+        }
     }
-    
-    public void StartGame()
-    {
-      SceneManager.LoadScene("GameScene");
-    }
-    
-
 }

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ObstacleSpawnerScript : MonoBehaviour
@@ -10,31 +8,27 @@ public class ObstacleSpawnerScript : MonoBehaviour
     private float timer = 0;
     public float heightOffset = 5;
 
-    // Start is called before the first frame update
     void Start()
     {
-        spawnObstacle();
+        SpawnObstacle();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (timer < spawnRate) 
-          {
+        if (timer < spawnRate)
+        {
             timer += Time.deltaTime;
-          }
-        else
-          {
-            spawnObstacle();
-            timer = 0;
-          }     
+            return;
+        }
+
+        SpawnObstacle();
+        timer = 0;
     }
 
-    void spawnObstacle()
+    private void SpawnObstacle()
     {
-      float lowestPoint = transform.position.y - heightOffset;
-      float highestPoint = transform.position.y + heightOffset;
-      
-      Instantiate(ObstaclePrefab, new Vector3(transform.position.x + Xpos, Random.Range(lowestPoint,highestPoint),0), transform.rotation);
+        float y = transform.position.y + Random.Range(-heightOffset, heightOffset);
+        Vector3 position = new Vector3(transform.position.x + Xpos, y, 0);
+        Instantiate(ObstaclePrefab, position, transform.rotation);
     }
 }
