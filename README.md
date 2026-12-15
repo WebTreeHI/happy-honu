@@ -1,3 +1,15 @@
+## Updated December 2026 by Haunani Pao to make the game playable on desktop and mobile devices.
+
+ - Restored the original unity game.
+ - Enabled gameplay without a wallet for guest play.
+ - Improved hitboxes for coral and jellyfish.
+ - Added swimming instructions, touch controls and best score.
+ - Redesign desktop and mobile home page.
+ - Connected Main Menu button to new home page.
+ - Tested game play on desktop and iPhone 12 & 16.
+ - Added wallet functionality back in, included google and email sign in.
+ - Deployed to Vercel and Github.
+
 # Happy-Honu 🐢🌊
 
 We're so excited to share our game with you. We've been working on it for a couple months, and we hope you love it as much as we do.
