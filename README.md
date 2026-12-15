@@ -1,56 +1,30 @@
-## Updated December 2026 by Haunani Pao to make the game playable on desktop and mobile devices.
+# Happy Honu 🐢🌊
 
- - Restored the original unity game.
- - Enabled gameplay without a wallet for guest play.
- - Improved hitboxes for coral and jellyfish.
- - Added swimming instructions, touch controls and best score.
- - Redesign desktop and mobile home page.
- - Connected Main Menu button to new home page.
- - Tested game play on desktop and iPhone 12 & 16.
- - Added wallet functionality back in, included google and email sign in.
- - Deployed to Vercel and Github.
+[Play Happy Honu](https://happyhonu.vercel.app/) · [Repository map](docs/MAP.md) · [Web build notes](WebHosting/README.md)
 
-# Happy-Honu 🐢🌊
+Guide a Hawaiian green sea turtle past coral and jellyfish. Press Space, click or tap to swim. Your best score stays in this browser.
 
-We're so excited to share our game with you. We've been working on it for a couple months, and we hope you love it as much as we do.
+## Current game
 
-We've taken heavy inspiration from Flappy Bird, but we've decided to give it a Hawaiian vibe because all of our members are from Hawaii or have ties to the island. The game is called Happy Honu, and it's a simple game where you control a turtle and try to avoid obstacles to get a high score. 
+Play as a guest or sign in with thirdweb using Google, email or a wallet. The HTML homepage and game controls surround a Unity WebGL game. You can pause, change the sound, play again or return to the main menu.
 
-We hope you enjoy!😀
+In December 2026, Haunani Pao restored guest play, adjusted obstacle hitboxes and updated the desktop and mobile layouts. Gameplay was tested on desktop and on iPhone 12 and 16 during the restoration.
 
-### How to play:
-To make the Honu (sea turtle) swim forward, use the space bar (desktop) or tap by touch (mobile) and avoid the coral and jellyfish.
+## Hackathon origins
 
-### 🕸 Happy Honu is a game that we created in Unity, which uses the Thirdweb SDK to connect to wallets and interact with contracts on the blockchain.
+Our team built [the original Happy Honu](https://devpost.com/software/happy-honu) for thirdweb’s Ready Player 3 hackathon. Inspired by Flappy Bird and our ties to Hawaiʻi, we explored wallet connections, token ownership checks and NFT claims. Those Unity scripts remain in the repo. The current web game allows everyone to play without a token.
 
-📖 It's open source! Fork this repo!
+## Original team
 
-🐱‍💻 This project was created for the Thirdweb "Ready Player 3" Hackathon.
+- Cracka - UI design, character and environment design.
+- [Kanti](https://github.com/CryptoKnyte) - Project management, game asset design, scenario.gg for background assets. [twitter](https://twitter.com/bigbro_kanti)
+- [Hapadev](https://github.com/jennyriess) - Test and Deploy, Thirdweb SDK and support, and doc submission.
+- [Haunani](https://github.com/haunanipao) - Main developer in Unity and c# scripting, Thirdweb SDK and wallet/NFT connection. [twitter](https://twitter.com/HaunaniPao)
+- [TalonDragon000](https://github.com/TalonDragon000) - Character design, project management and vibes checker. [twitter](https://twitter.com/talondragon000)
+- [Watase](https://github.com/watase-eth) - Thirdweb advisor and mentor. [twitter](https://twitter.com/watase_eth)
 
-### 🏫 Our Team consisted of:
- - Cracka - UI design, character and environment design.
- - [Kanti](https://github.com/CryptoKnyte) - Project management, game asset design, scenario.gg for background assets. [twitter](https://twitter.com/bigbro_kanti)
- - [Hapadev](https://github.com/jennyriess) - Test and Deploy, Thirdweb SDK and support, and doc submission. 
- - [Haunani](https://github.com/haunanipao) - Main developer in Unity and c# scripting, Thirdweb SDK and wallet/NFT connection. [twitter](https://twitter.com/HaunaniPao)
- - [TalonDragon000](https://github.com/TalonDragon000) - Character design, project management and vibes checker. [twitter](https://twitter.com/talondragon000)
- - [Watase](https://github.com/watase-eth) - Thirdweb advisor and mentor. [twitter](https://twitter.com/watase_eth)
+## Original ideas for future play
 
-### Features:
-- Connect Unity WebGL to a EVM compatible wallet.
-- Thirdweb SDK allows us to read and verify tokens within connected wallet.
-- Allows user to sign transactions within our game and call functions within our contracts.
-
-  
-
-
-### Other feature ideas:
-- Erc20 token as score
-- Create in game marketplace for purchasing addition items and nfts with ERC20 tokens.
-- Lootbox system.
-- Character customization.
-- Powerups.
-- Highscore board.
-- Blockchain macro game. 
-<br>
+The team proposed a leaderboard, character customization, power-ups, ERC-20 scoring, an in-game marketplace, loot boxes and a larger blockchain game.
 
 Made with 💜 and aloha from Hawai'i and Aotearoa/NZ.
