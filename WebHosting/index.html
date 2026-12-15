@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Happy Honu</title>
+    <title>Happy Honu by WebTreeHI</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="stylesheet" href="TemplateData/mobile-intro.css?v=2">
@@ -28,27 +28,30 @@
     <main class="mobile-intro">
       <figure>
         <img src="TemplateData/honu.png" alt="A Hawaiian green sea turtle swimming toward the camera">
-        <figcaption>Hawaiian green sea turtle · Photo by Shane Myers</figcaption>
+        <figcaption>Hawaiian Green Sea Turtle · Photo by Shane Myers</figcaption>
       </figure>
       <div>
         <h1>Happy Honu</h1>
         <p>Swim past coral and jellyfish as a Hawaiian green sea turtle.</p>
         <button id="mobile-play" type="button" disabled>Loading game…</button>
         <p id="mobile-status" role="status" hidden></p>
+        <div id="player-account"></div>
       </div>
       <details>
-        <summary>About the honu and the game</summary>
-        <p>Honu are native to Hawaiʻi and significant in Native Hawaiian culture. Give them space in the wild.</p>
+        <summary>About the Happy Honu</summary>
+        <p>Honu also known as Hawaiian green sea turtles are native to Hawaiʻi and significant in Native Hawaiian culture. Give them space in the wild. Enjoy them with your eyes, not your hands.</p>
+        <p>Happy Honu is a 2023 thirdweb hackathon project by the WebTreeHi crew - CrackA, Kanti, Hapadev, Haunani, Talon Dragon and Watase. Just a little fun project made for learning. </p>
       </details>
       <nav class="mobile-social" aria-label="WebTreeHI social links">
-        <a href="https://github.com/WebTreeHI" aria-label="WebTreeHI on GitHub">
+        <a href="https://github.com/WebTreeHI" target="_blank" aria-label="WebTreeHI on GitHub">
           <img src="TemplateData/github.png" alt="">
         </a>
-        <a href="https://x.com/WebTreeHI" aria-label="WebTreeHI on X">
+        <a href="https://x.com/WebTreeHI" target="_blank" aria-label="WebTreeHI on X">
           <img src="TemplateData/twitta.png" alt="">
         </a>
       </nav>
     </main>
+    <!-- Optional thirdweb sign-in -->
     <script>
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
@@ -137,9 +140,9 @@
       function showLoadError(message) {
         loadingBar.style.display = "none";
         if (intro.hidden) {
-          unityShowBanner("Happy Honu couldn’t load. Reload the page to try again.", "error");
+          unityShowBanner("Happy Honu couldn’t load. Please refresh the page to try again.", "error");
         }
-        status.textContent = "Happy Honu couldn’t load. Reload the page to try again.";
+        status.textContent = "Happy Honu couldn’t load. Please refresh the page to try again.";
         status.hidden = false;
         play.hidden = true;
         console.error(message);

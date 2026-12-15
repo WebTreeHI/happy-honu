@@ -43,7 +43,26 @@ async function packageBuild() {
   for (const icon of ['github.png', 'twitta.png']) {
     await fs.copyFile(path.join(art, icon), path.join(templateData, icon));
   }
-  const html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
+  let html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
+  const clientId = process.env.THIRDWEB_CLIENT_ID?.trim();
+  if (clientId) {
+    // Happy Honu's original thirdweb project uses a longer public Client ID.
+    if (!/^(?:[a-f0-9]{32}|[a-f0-9]{128})$/i.test(clientId)) {
+      throw new Error('Check the public Client ID in the thirdweb project dashboard.');
+    }
+    const { build } = require('esbuild');
+    await build({
+      entryPoints: [path.join(__dirname, 'account.jsx')],
+      outdir: path.join(destination, 'account'),
+      bundle: true,
+      splitting: true,
+      format: 'esm',
+      minify: true,
+      define: { THIRDWEB_CLIENT_ID: JSON.stringify(clientId) },
+    });
+    html = html.replace('<!-- Optional thirdweb sign-in -->',
+      '<script type="module" src="account/account.js"></script>');
+  }
   await fs.writeFile(path.join(destination, 'index.html'), html.replaceAll('honu-menu-build.', () => buildName + '.'));
   console.log('Static site written to ' + destination);
 }
