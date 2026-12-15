@@ -1,0 +1,111 @@
+body:not(.show-intro) {
+  min-height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, #0d5666, #052332 90%);
+}
+#unity-container {
+  position: fixed;
+  color: #f2ffff;
+  font: 600 16px/1.3 "Segoe UI", sans-serif;
+}
+#unity-container [hidden] { display: none; }
+#unity-container.unity-desktop {
+  width: min(960px, 96vw, calc(160vh - 240px));
+  width: min(960px, 96vw, calc(160dvh - 240px));
+}
+.game-header, .game-header span, .game-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.game-header { justify-content: space-between; margin-bottom: 14px; }
+.game-header strong { font-size: 38px; letter-spacing: -2px; }
+.game-header img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; }
+.game-area { position: relative; overflow: hidden; }
+.unity-desktop .game-area {
+  aspect-ratio: 8/5;
+  border-radius: 22px;
+  box-shadow: 0 16px 45px #00182280;
+}
+#unity-canvas { width: 100% !important; height: 100% !important; display: block; outline: none; touch-action: none; }
+#game-hud { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.score-panel, #swim-tip {
+  position: absolute;
+  top: 18px;
+  background: #042f40ed;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #00233325;
+}
+.score-panel { left: 18px; width: 142px; padding: 12px 0 26px; text-align: center; overflow: hidden; }
+.score-panel strong { display: block; font-size: 40px; line-height: 1.1; color: #ffd47c; }
+.score-panel svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 24px; }
+#swim-tip { left: 18%; right: 3%; padding: 14px; text-align: center; font-weight: 400; }
+#swim-tip b { color: #ffd47c; }
+.game-controls { margin-top: 16px; }
+#unity-container button {
+  border: 0;
+  cursor: pointer;
+  background: #155565;
+  color: inherit;
+  font: inherit;
+  border-radius: 14px;
+  height: 46px;
+  min-width: 46px;
+  padding: 0 16px;
+}
+#unity-container .game-controls button:not(.menu-link) { width: 46px; padding: 11px; }
+.game-controls svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#unity-container .game-controls .menu-link, #unity-container #resume {
+  background: #ffd47c;
+  color: #052737;
+  margin-right: auto;
+}
+#unity-container button:hover { filter: brightness(1.15); }
+#unity-container button:disabled { opacity: .55; cursor: default; }
+#break-menu { color: inherit; background: #073848; text-align: center; border: 0; border-radius: 22px; padding: 24px; }
+#break-menu h2 { margin: 0 0 20px; }
+#break-menu::backdrop { background: #021f30a6; }
+#unity-container:fullscreen {
+  transform: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #052332;
+}
+#unity-container.unity-mobile { inset: 0; height: 100dvh; }
+:is(.unity-mobile, :fullscreen) .game-area { width: 100%; height: 100%; border-radius: 0; }
+:is(.unity-mobile, :fullscreen) .game-header,
+:is(.unity-mobile, :fullscreen) .game-controls .menu-link,
+.unity-mobile #unity-fullscreen-button { display: none; }
+:is(.unity-mobile, :fullscreen) .game-controls {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  margin: 0;
+  gap: 8px;
+}
+:is(.unity-mobile, :fullscreen) #swim-tip { right: 176px; left: 172px; }
+@media (max-width: 840px), (max-height: 680px) {
+  .game-header strong { font-size: 26px; }
+  .score-panel {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    width: 106px;
+    font-size: 13px;
+    padding: 7px 0 15px;
+  }
+  .score-panel strong { font-size: 26px; }
+  .score-panel svg { height: 14px; }
+  #swim-tip { font-size: 14px; padding: 10px; left: 130px; }
+  .unity-mobile #swim-tip { left: 130px; right: 124px; }
+}
+@media (max-width: 620px) {
+  .game-header strong { font-size: 21px; }
+  .game-header img { width: 28px; height: 28px; }
+  .game-controls { gap: 5px; }
+  #unity-container .game-controls .menu-link { padding: 0 9px; font-size: 14px; }
+  .unity-mobile #swim-tip, :fullscreen #swim-tip {
+    left: 12px; right: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 96px);
+  }
+}

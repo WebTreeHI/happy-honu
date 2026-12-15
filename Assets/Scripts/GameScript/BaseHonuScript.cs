@@ -25,7 +25,7 @@ public class BaseHonuScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!IsAlive)
+        if (!IsAlive || Time.timeScale == 0f)
             return;
 
         bool swimPressed = SwimPressed();

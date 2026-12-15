@@ -23,11 +23,44 @@ public class GameLogicScript : MonoBehaviour
 
   public bool HasStarted { get; private set; }
   private bool runEnded;
+  private bool leaving;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+  [DllImport("__Internal")]
+  private static extern int HappyHonuUpdate(int score, int best, int started, int ended);
+#endif
+
+  private bool UpdateWebDisplay()
+  {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    return HappyHonuUpdate(playerScore, bestScore, HasStarted ? 1 : 0, runEnded ? 1 : 0) != 0;
+#else
+    return false;
+#endif
+  }
+
+  public void SetPaused(int paused)
+  {
+    if (runEnded || leaving) return;
+    Time.timeScale = paused == 1 ? 0f : 1f;
+    AudioListener.pause = paused == 1;
+  }
+
+  public void SetMuted(int muted)
+  {
+    AudioListener.volume = muted == 1 ? 0f : 1f;
+  }
 
   private void Awake()
   {
     bestScore = PlayerPrefs.GetInt(BestScoreKey, 0);
     bestScoreText.text = $"Best: {bestScore}";
+    if (UpdateWebDisplay())
+    {
+      ScoreText.SetActive(false);
+      bestScoreText.gameObject.SetActive(false);
+      swimPrompt.SetActive(false);
+    }
   }
 
   public void StartRun()
@@ -35,6 +68,7 @@ public class GameLogicScript : MonoBehaviour
     HasStarted = true;
     swimPrompt.SetActive(false);
     obstacleSpawner.enabled = true;
+    UpdateWebDisplay();
   }
 
   [ContextMenu("Increase Score")]
@@ -46,6 +80,7 @@ public class GameLogicScript : MonoBehaviour
     playerScore = playerScore + scoreToAdd;
     ScoreText.GetComponent<TMPro.TextMeshProUGUI>().text = playerScore.ToString();
     happyBellSFX.Play();
+    UpdateWebDisplay();
   }
 
   public void restartGame()
@@ -60,6 +95,10 @@ public class GameLogicScript : MonoBehaviour
 
   public void returnToMainMenu()
   {
+    if (leaving) return;
+    leaving = true;
+    Time.timeScale = 1f;
+    AudioListener.pause = false;
 #if UNITY_WEBGL && !UNITY_EDITOR
     var loadMenu = SceneManager.LoadSceneAsync("StartScene");
     loadMenu.completed += _ => HappyHonuShowOpeningScreen();
@@ -85,6 +124,7 @@ public class GameLogicScript : MonoBehaviour
     }
 
     GameOverState.SetActive(true);
+    UpdateWebDisplay();
   }
 
 }
