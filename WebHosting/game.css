@@ -23,6 +23,44 @@ body:not(.show-intro) {
 .game-header strong { font-size: 38px; letter-spacing: -2px; }
 .game-header img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; }
 .game-area { position: relative; overflow: hidden; }
+.round-ended .game-controls, .round-ended #game-hud { visibility: hidden; }
+#results {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: linear-gradient(#05334a40, #03253670), url("TemplateData/reef.png") center/cover #106883;
+  font-family: system-ui, sans-serif;
+}
+.result-card {
+  width: min(360px, 90%);
+  text-align: center;
+  background: #062f40;
+  border-radius: 24px;
+  box-shadow: 0 14px 44px #00172266;
+  overflow: hidden;
+}
+.result-card h2 { margin: 26px 0 20px; font: 700 42px/1 system-ui, sans-serif; letter-spacing: -.055em; }
+.result-scores { display: flex; margin: 0 8% 18px; font-size: 15px; }
+.result-scores span { flex: 1; }
+.result-scores span + span { border-left: 1px solid #347080; }
+.result-scores strong { display: block; font-size: 34px; }
+.result-scores span:first-child strong { color: #ffd47c; }
+#results button { width: 84%; margin-bottom: 10px; }
+#results #again { background: #ffd47c; color: #052737; font-weight: 700; }
+.result-card svg { display: block; width: 100%; height: 32px; }
+@media (max-height: 510px), (max-width: 550px) {
+  .unity-desktop:not(:fullscreen) .result-card h2 { margin: 8px 0; font-size: 24px; }
+  .unity-desktop:not(:fullscreen) .result-scores { margin-bottom: 6px; }
+  .unity-desktop:not(:fullscreen) .result-scores strong { font-size: 21px; }
+  .unity-desktop:not(:fullscreen) .result-card svg { display: none; }
+}
+@media (max-height: 390px) {
+  .result-card h2 { margin: 12px 0; font-size: 32px; }
+  .result-scores { margin-bottom: 10px; }
+  .result-card svg { height: 16px; }
+}
 .unity-desktop .game-area {
   aspect-ratio: 8/5;
   border-radius: 22px;

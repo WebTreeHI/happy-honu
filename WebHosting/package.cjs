@@ -42,6 +42,7 @@ async function packageBuild() {
   await fs.cp(path.join(source, 'TemplateData'), templateData, { recursive: true });
   await fs.copyFile(path.join(__dirname, 'mobile-intro.css'), path.join(templateData, 'mobile-intro.css'));
   const art = path.join(__dirname, '..', 'Assets', 'GameAssets', 'Other');
+  await fs.copyFile(path.join(art, '..', 'Backgrounds', 'bkg.png'), path.join(templateData, 'reef.png'));
   await fs.copyFile(path.join(art, 'hawaiian-green-sea-turtle.png'), path.join(templateData, 'honu.png'));
   for (const icon of ['github.png', 'twitta.png']) {
     await fs.copyFile(path.join(art, icon), path.join(templateData, icon));

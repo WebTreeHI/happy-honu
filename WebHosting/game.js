@@ -3,6 +3,21 @@ function setupGameControls(unity) {
   const hud = byId("game-hud"), dialog = byId("break-menu");
   const pause = byId("pause"), sound = byId("sound");
   const menu = document.querySelector(".game-controls .menu-link");
+  const results = byId("results"), again = byId("again");
+  function showResults(ended) {
+    results.hidden = !ended;
+    byId("unity-canvas").inert = ended;
+    byId("unity-container").classList.toggle("round-ended", ended);
+    if (ended) {
+      if (dialog.open) dialog.close();
+      again.disabled = false;
+      again.focus({ preventScroll: true });
+    }
+  }
+  again.onclick = () => {
+    again.disabled = true;
+    send("restartGame");
+  };
   const send = (method, ...args) => unity.SendMessage("GameLogic", method, ...args);
   let muted = true;
   try { muted = localStorage.getItem("honu-muted") !== "false"; } catch {}
@@ -25,10 +40,16 @@ function setupGameControls(unity) {
     pause.disabled = !!detail.ended;
     byId("score").textContent = detail.score;
     byId("best").textContent = detail.best;
+    byId("final-score").textContent = detail.score;
+    byId("final-best").textContent = detail.best;
+    const replaying = !results.hidden && !detail.ended;
+    showResults(detail.ended);
+    if (replaying) byId("unity-canvas").focus();
     byId("swim-tip").hidden = detail.started || detail.ended;
     byId("swim-action").textContent = document.querySelector(".unity-mobile") ? "Tap" : "Press Space, click, or tap";
   });
   window.addEventListener("happy-honu:main-menu", () => {
+    showResults(false);
     hud.hidden = menu.disabled = pause.disabled = true;
     if (document.fullscreenElement) document.exitFullscreen();
   });
