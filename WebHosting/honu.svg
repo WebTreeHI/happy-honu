@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Happy Honu</title>
+  <defs>
+    <clipPath id="tile"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="#ffd47c" d="M0 0h64v64H0z"/>
+    <g stroke="#053848" stroke-width="3" stroke-linejoin="round">
+      <path fill="#58d6a5" d="M9 61 21 36C19 21 29 9 42 9c11 0 18 8 18 20 0 12-10 17-21 18l-5 20Z"/>
+      <path fill="#d8f6bc" stroke="none" d="M57 35c-3 7-11 10-20 10l-4 17-9-6 11-19Z"/>
+      <path fill="#087976" d="M-9 37Q17 21 31 51l-6 14H-9Z"/>
+      <path fill="#37bd94" d="m0 37 12-3 6 9-7 10L0 51Z"/>
+      <path fill="#40c995" d="M19 49c13-8 26 0 28 17H19Q31 55 19 49Z"/>
+      <path fill="#fff" stroke-width="2.5" d="M33 25c2-8 13-9 15 0-4 4-11 4-15 0Z"/>
+      <path fill="none" stroke-linecap="round" d="M38 35q7 6 20-3"/>
+    </g>
+    <circle cx="42" cy="23.5" r="4.5" fill="#053848"/>
+    <circle cx="43.5" cy="22" r="1.5" fill="#fff"/>
+    <circle cx="28" cy="31" r="3.5" fill="#099b8e"/>
+    <circle cx="55" cy="27" r="1.7" fill="#053848"/>
+  </g>
+</svg>

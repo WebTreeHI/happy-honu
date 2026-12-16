@@ -36,7 +36,7 @@ async function packageBuild() {
   }
 
   const templateData = path.join(destination, 'TemplateData');
-  for (const file of ['game.css', 'game.js']) {
+  for (const file of ['game.css', 'game.js', 'honu.svg']) {
     await fs.copyFile(path.join(__dirname, file), path.join(destination, file));
   }
   await fs.cp(path.join(source, 'TemplateData'), templateData, { recursive: true });
