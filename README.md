@@ -8,7 +8,34 @@ Guide a Hawaiian green sea turtle past coral and jellyfish. Press Space, click o
 
 Play as a guest or sign in with thirdweb using Google, email or a wallet. The HTML homepage and game controls surround a Unity WebGL game. You can pause, change the sound, play again or return to the main menu.
 
-In December 2026, Haunani Pao restored guest play, adjusted obstacle hitboxes and updated the desktop and mobile layouts. Gameplay was tested on desktop and on iPhone 12 and 16 during the restoration.
+## December 2026 updates by Haunani Pao
+
+- **Game restoration** — Restored guest play and adjusted coral and jellyfish hitboxes.
+- **Design and controls** — Redesigned the homepage and game screens for desktop and mobile.
+- **Web3 integration** — Added optional thirdweb sign-in and tested Google and MetaMask.
+- **Testing and deployment** — Tested on desktop and iPhone 12 and 16, added automated checks and published the game on Vercel.
+
+## Project folders
+
+Edit the game in **Assets/** and the website in **WebHosting/**. Preview or deploy **Builds/Site/**.
+
+```text
+happy-honu/
+├── Assets/           Unity scenes, scripts, artwork and prefabs
+├── Packages/         Unity dependencies
+├── ProjectSettings/  Unity project and build settings
+├── WebHosting/       Homepage, game controls, sign-in and packaging
+├── docs/             Project documentation
+│   └── MAP.md        Entry points, build steps, tests and deployment
+└── Builds/           Generated locally
+    ├── WebGL/        Current Unity export
+    ├── Site/         Complete playable website
+    └── README.md     Local preview instructions, if present
+```
+
+Git ignores the build folders, so a fresh clone contains only the source and documentation shown above. Follow the [repository map](docs/MAP.md) to build the game. For website-only changes, reuse the current Unity export.
+
+Older local copies may also contain `Build/` (previous web export) and `Build-old/` (original Windows game). Neither is required for the current website. Keep them only if you want those earlier versions.
 
 ## Hackathon origins
 

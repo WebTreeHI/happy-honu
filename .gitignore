@@ -8,12 +8,20 @@
 /[Bb]uild/
 /[Bb]uilds/
 /Build-old/
-.DS_Store
-.vercel/
-.env
-.env.local
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+
+# Local dependencies, deployment configuration and environment files
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data

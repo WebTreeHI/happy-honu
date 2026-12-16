@@ -56,6 +56,7 @@ body.show-intro #unity-container { visibility: hidden; pointer-events: none; }
   }
   .mobile-social a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
   .mobile-social a img { width: 1.5rem; height: 1.5rem; object-fit: contain; border-radius: 0; }
+  .mobile-social .devpost-logo { filter: brightness(0) invert(1); }
 @media (min-width: 761px) {
   body.show-intro .mobile-intro {
     grid-template-columns: repeat(2, minmax(0, 28rem)); justify-content: center; align-items: center;

@@ -44,7 +44,7 @@ async function packageBuild() {
   const art = path.join(__dirname, '..', 'Assets', 'GameAssets', 'Other');
   await fs.copyFile(path.join(art, '..', 'Backgrounds', 'bkg.png'), path.join(templateData, 'reef.png'));
   await fs.copyFile(path.join(art, 'hawaiian-green-sea-turtle.png'), path.join(templateData, 'honu.png'));
-  for (const icon of ['github.png', 'twitta.png']) {
+  for (const icon of ['github.png', 'twitta.png', 'logo-devpost.webp']) {
     await fs.copyFile(path.join(art, icon), path.join(templateData, icon));
   }
   let html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
