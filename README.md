@@ -11,8 +11,11 @@ Play as a guest or sign in with thirdweb using Google, email or a wallet. The HT
 ## December 2026 updates by Haunani Pao
 
 - **Game restoration** — Restored guest play and adjusted coral and jellyfish hitboxes.
-- **Design and controls** — Redesigned the homepage and game screens for desktop and mobile.
+- **Design and controls** — Redesigned the homepage and game screens for desktop and mobile, with touch controls, pause, sound and fullscreen options.
 - **Web3 integration** — Added optional thirdweb sign-in and tested Google and MetaMask.
+- **Player identity and persistence** — Added wallet-based player identification and score synchronisation using Neon PostgreSQL.
+- **Achievements** — Introduced a 10-point milestone to reward players.
+- **Codebase and documentation** — Refactored shared code, cleaned up legacy files and documented the repository, build and deployment processes.
 - **Testing and deployment** — Tested on desktop and iPhone 12 and 16, added automated checks and published the game on Vercel.
 
 ## Project folders
