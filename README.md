@@ -9,6 +9,7 @@ Guide a Hawaiian green sea turtle past coral and jellyfish. Press Space, click o
 Play as a guest or sign in with thirdweb using Google, email or a wallet. The HTML homepage and game controls surround a Unity WebGL game. You can pause, change the sound, play again or return to the main menu.
 
 ## December 2026 updates by Haunani Pao
+Done and dusted 17 Dec 2026
 
 - **Game restoration** — Restored guest play and adjusted coral and jellyfish hitboxes.
 - **Design and controls** — Redesigned the homepage and game screens for desktop and mobile, with touch controls, pause, sound and fullscreen options.
