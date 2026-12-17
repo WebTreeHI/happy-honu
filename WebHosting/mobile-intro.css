@@ -16,6 +16,9 @@ body.show-intro #unity-container { visibility: hidden; pointer-events: none; }
   .mobile-intro h1 { font: 700 clamp(2.75rem, 11vw, 4.1rem)/1 system-ui, sans-serif; letter-spacing: -.055em; }
   .mobile-intro p { margin: .65rem 0 1.1rem; max-width: 100%; color: #dbefed; }
   #player-account:not(:empty) { margin-top: .75rem; }
+  .score-sync { display: grid; text-align: center; font-size: .9rem; margin-top: .5rem; }
+  .score-sync button { min-height: 44px; background: transparent; border: 1px solid #b7dbdc;
+    border-radius: .8rem; color: #f3fbfa; font: inherit; cursor: pointer; }
   #player-account .wallet-button {
     box-sizing: border-box;
     width: 100%;

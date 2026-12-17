@@ -1,4 +1,5 @@
 import React from "react";
+import ScoreSync from "./ScoreSync.jsx";
 import { createRoot } from "react-dom/client";
 import { createThirdwebClient } from "thirdweb";
 import { ConnectButton, ThirdwebProvider, useActiveAccount } from "thirdweb/react";
@@ -13,18 +14,19 @@ const wallets = [
 ];
 
 function PlayerName() {
-  const address = useActiveAccount()?.address;
+  const account = useActiveAccount();
+  const address = account?.address;
   React.useEffect(() => {
+    window.honuConnected = Boolean(address);
     document.getElementById("player-name").textContent = address
       ? address.slice(0, 6) + "…" + address.slice(-4)
       : "Guest Player";
   }, [address]);
-  return null;
+  return address && SCORE_SYNC ? <ScoreSync key={address} account={account} /> : null;
 }
 
 createRoot(document.getElementById("player-account")).render(
   <ThirdwebProvider>
-    <PlayerName />
     <ConnectButton
       client={client}
       wallets={wallets}
@@ -35,5 +37,6 @@ createRoot(document.getElementById("player-account")).render(
       }}
       detailsButton={{ className: "wallet-button" }}
     />
+    <PlayerName />
   </ThirdwebProvider>
 );

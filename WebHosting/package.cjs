@@ -55,6 +55,19 @@ async function packageBuild() {
       throw new Error('Check the public Client ID in the thirdweb project dashboard.');
     }
     const { build } = require('esbuild');
+    const sync = path.basename(destination) === 'static' &&
+      path.basename(path.dirname(destination)) === 'output' &&
+      path.basename(path.dirname(path.dirname(destination))) === '.vercel';
+    if (sync) {
+      const dir = path.join(destination, '..', 'functions', 'api', 'scores.func');
+      await build({
+        entryPoints: [path.join(__dirname, 'scores.cjs')],
+        outfile: path.join(dir, 'index.js'), platform: 'node', bundle: true, minify: true
+      });
+      await fs.writeFile(path.join(dir, '.vc-config.json'), JSON.stringify({
+        runtime: 'nodejs22.x', handler: 'index.js', launcherType: 'Nodejs'
+      }));
+    }
     await build({
       entryPoints: [path.join(__dirname, 'account.jsx')],
       outdir: path.join(destination, 'account'),
@@ -62,7 +75,7 @@ async function packageBuild() {
       splitting: true,
       format: 'esm',
       minify: true,
-      define: { THIRDWEB_CLIENT_ID: JSON.stringify(clientId) },
+      define: { THIRDWEB_CLIENT_ID: JSON.stringify(clientId), SCORE_SYNC: JSON.stringify(sync) },
     });
     html = html.replace('<!-- Optional thirdweb sign-in -->',
       '<script type="module" src="account/account.js"></script>');

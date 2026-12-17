@@ -33,7 +33,7 @@
               <span>Best Score<strong id="final-best">0</strong></span>
             </div>
             <button id="again">Play Again?</button>
-            <button class="menu-link">Main Menu</button>
+            <button class="menu-link">Home</button>
             <svg viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
               <path fill="#126579" d="M0 9Q45 -4 120 12T260 11T360 10V36H0Z"/>
               <path fill="#228798" d="M0 22Q60 7 133 22T270 22T360 16V36H0Z"/>
@@ -49,7 +49,7 @@
       </div>
       <div id="unity-warning"> </div>
       <footer class="game-controls">
-        <button class="menu-link" disabled>← &nbsp; Main Menu</button>
+        <button class="menu-link" disabled>← &nbsp; Back to Home</button>
         <button id="pause" aria-label="Pause" title="Pause" disabled><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
         <button id="sound" aria-label="Unmute" title="Unmute"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="sound-symbol" d="M16 9l6 6m0-6-6 6"/></svg></button>
         <button id="unity-fullscreen-button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
@@ -57,7 +57,7 @@
       <dialog id="break-menu" aria-labelledby="paused-title">
         <h2 id="paused-title">Game Paused</h2>
         <button id="resume">Resume</button>
-        <button class="menu-link">Main Menu</button>
+        <button class="menu-link">Home</button>
       </dialog>
     </div>
     <main class="mobile-intro">
@@ -71,11 +71,16 @@
         <button id="mobile-play" type="button" disabled>Loading game…</button>
         <p id="mobile-status" role="status" hidden></p>
         <div id="player-account"></div>
+        <button id="guest-honu" type="button" hidden>
+          <img src="honu.svg" alt="" width="36" height="36">
+          <span id="guest-honu-label">Save Your Honu</span>
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
       <details>
         <summary>About the Happy Honu game</summary>
         <p>Honu also known as Hawaiian green sea turtles are native to Hawaiʻi and significant in Native Hawaiian culture. Give them space in the wild. Enjoy them with your eyes, not your hands.</p>
-        <p>Happy Honu is a 2023 thirdweb hackathon project by the WebTreeHi crew - CrackA, Kanti, Hapadev, Haunani, Talon Dragon and Watase. Just a little fun project made for learning. </p>
+        <p>Happy Honu is a 2023 thirdweb hackathon project by the WebTreeHI crew - CrackA, Kanti, Hapadev, Haunani, Talon Dragon and Watase. Just a little fun project made for learning. </p>
       </details>
       <nav class="mobile-social" aria-label="Happy Honu project and social links">
         <a href="https://github.com/WebTreeHI/happy-honu" target="_blank" aria-label="WebTreeHI on GitHub">
@@ -90,8 +95,20 @@
         </a>
       </nav>
     </main>
+    <dialog id="honu-award" aria-labelledby="award-title" aria-describedby="award-note">
+      <div class="award-medal"><img src="honu.svg" alt="" width="82" height="82"></div>
+      <h2 id="award-title">You Did It!</h2>
+      <p id="award-note" role="status"></p>
+      <button id="save-honu" type="button">Save Your Honu</button>
+      <button id="later-honu" type="button">Maybe Later</button>
+      <svg viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#126579" d="M0 9Q45 -4 120 12T260 11T360 10V34H0Z"/>
+        <path fill="#228798" d="M0 22Q60 7 133 22T270 22T360 16V34H0Z"/>
+      </svg>
+    </dialog>
     <!-- Optional thirdweb sign-in -->
     <script>
+      setupGuestAchievement();
       const container = document.querySelector("#unity-container");
       const canvas = document.querySelector("#unity-canvas");
       const loadingBar = document.querySelector("#unity-loading-bar");

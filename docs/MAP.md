@@ -6,10 +6,22 @@
 
 | Area | Entry points |
 | --- | --- |
-| Homepage and sign-in | [WebHosting/index.html](../WebHosting/index.html) loads Unity. `mobile-intro.css` styles both layouts. `account.jsx` handles optional thirdweb sign-in. Scores stay local. |
+| Homepage and sign-in | [WebHosting/index.html](../WebHosting/index.html) loads Unity. `mobile-intro.css` styles both layouts. `account.jsx` handles optional thirdweb sign-in. |
+| Personal best | [ScoreSync.jsx](../WebHosting/ScoreSync.jsx) syncs completed rounds after wallet verification. [scores.cjs](../WebHosting/scores.cjs) uses [Neon](../database/001_player_scores.sql). Guest scores stay on the device. |
 | Play | Browser Play calls `StartScreenCanvas.StartGame` in [StartScreenScript.cs](../Assets/Scripts/StartScreenScript.cs). Keep `Assets/Scenes/StartScene.unity` first and `GameScene.unity` second. |
 | Gameplay | [Assets/Scripts/GameScript/](../Assets/Scripts/GameScript/) contains `BaseHonuScript.cs` for swimming, `GameLogicScript.cs` for runs and scores, and obstacle scripts. Edit hitboxes in `Assets/GameAssets/Obstacles/Obstacle.prefab`. |
 | Web controls and Game Over | [HappyHonuMenu.jslib](../Assets/Plugin/HappyHonuMenu.jslib) sends state and menu events to [game.js](../WebHosting/game.js). Edit markup in `index.html` and styles in `game.css`. |
+
+## HH1 milestone and remaining work
+
+The milestone includes optional score sync, Home navigation and a guest achievement at 10 points. Guest progress is local to this browser and site. Preview and production have separate player IDs.
+
+- [ ] Verify Google score sync after refresh and across devices. Review repeated wallet prompts.
+- [ ] Design the collectible card and verify guest achievements on the server before allowing a claim.
+- [ ] Implement one optional NFT claim and let the owner name the honu.
+- [ ] Add the Open Graph image and sharing metadata, then test the release on desktop and phones.
+
+HH2 environments and playable art concepts are separate from this release.
 
 ## Build and test
 
@@ -22,7 +34,7 @@ $out = "$site/.vercel/output"
 npm ci --prefix WebHosting
 # For sign-in, set $env:THIRDWEB_CLIENT_ID to the public Client ID before packaging.
 node WebHosting/package.cjs $export "$out/static"
-node --test WebHosting/game.test.cjs
+node --test WebHosting/game.test.cjs WebHosting/scores.test.cjs
 node --check WebHosting/package.cjs
 npx --yes serve "$out/static" -l 52149
 ```
@@ -30,6 +42,10 @@ npx --yes serve "$out/static" -l 52149
 At [localhost](http://localhost:52149), check desktop Space/click and phone tap, disappearing instructions, pause/resume, mute, scoring, collision, **Play Again?**, saved best and **Main Menu**. Stop the server with Ctrl+C. Test guest play and, when enabled, Google and MetaMask on allowed domains.
 
 ## Deploy the tested files
+
+With a Client ID and the exact `.vercel/output/static` layout above, packaging also builds `functions/api/scores.func`. Static hosting alone cannot test sync. Before deploying, apply the SQL once per database and set server-only `DATABASE_URL` and `SCORE_SECRET` (32 random bytes encoded as hex) in Vercel. Keep the secret stable so returning players retain their IDs. Test on an allowed HTTPS preview domain first.
+
+**Sync Scores** requests a one-hour signature kept in memory. Each page reload needs a fresh signature. Unity still saves device bests locally. Only new completed rounds sync. The server verifies wallet ownership, but scores are self-reported and must never authorize NFT claims.
 
 Use the authenticated Vercel CLI. Link to the **existing** `happy-honu` project. Confirm the target and sign-in bundle before production. A GitHub push alone was not verified to deploy.
 

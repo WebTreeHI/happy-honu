@@ -1,3 +1,77 @@
+#guest-honu:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  margin-top: .75rem;
+  padding: .55rem .9rem;
+  border: 1px solid #4c909a;
+  border-radius: .8rem;
+  background: #073848;
+  color: #ffd47c;
+  font: 650 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+#guest-honu img { width: 36px; height: 36px; }
+#guest-honu span:last-child { margin-left: auto; font-size: 1.6rem; }
+#honu-award {
+  box-sizing: border-box;
+  width: min(360px, 92vw);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  text-align: center;
+  color: #f2ffff;
+  background: radial-gradient(ellipse at top, #115566, #062f40 60%);
+  font: 500 16px/1.45 system-ui, sans-serif;
+  box-shadow: 0 18px 60px #00172280;
+}
+#honu-award::backdrop { background: #021f30bd; backdrop-filter: blur(6px); }
+.award-medal {
+  margin: 28px auto 16px;
+  width: 82px;
+  border: 3px solid #ffd47c;
+  border-radius: 23px;
+  box-shadow: 0 0 0 6px #ffd47c22, 0 8px 16px #00172250;
+  position: relative;
+}
+.award-medal img { display: block; }
+.award-medal::before, .award-medal::after {
+  content: "✦";
+  color: #ffd47c;
+  position: absolute;
+  left: -38px;
+  top: 38px;
+  font-size: 20px;
+}
+.award-medal::after { left: auto; right: -34px; top: 3px; }
+#award-title { margin: 0; font-size: 36px; letter-spacing: -.05em; line-height: 1.1; }
+#award-note { margin: 12px 8% 20px; color: #d3eeee; text-wrap: balance; }
+#honu-award button {
+  width: 84%;
+  min-height: 46px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  background: #155565;
+  color: inherit;
+  cursor: pointer;
+}
+#honu-award #save-honu { background: #ffd47c; color: #052737; }
+#honu-award button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+#honu-award svg { width: 100%; display: block; height: 32px; }
+@media (max-height: 470px) {
+  .award-medal { margin: 12px auto; width: 46px; border-radius: 14px; }
+  .award-medal img { width: 46px; height: 46px; }
+  .award-medal::before { top: 16px; }
+  #award-title { font-size: 26px; }
+  #award-note { margin: 6px 6% 12px; font-size: 14px; }
+  #honu-award svg { height: 12px; }
+}
 body:not(.show-intro) {
   min-height: 100dvh;
   margin: 0;
