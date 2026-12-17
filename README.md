@@ -18,7 +18,8 @@ Done and dusted 17 Dec 2026
 - **Achievements** — Introduced a 10-point milestone to reward players.
 - **Codebase and documentation** — Refactored shared code, cleaned up legacy files and documented the repository, build and deployment processes.
 - **Testing and deployment** — Tested on desktop and iPhone 12 and 16, added automated checks and published the game on Vercel.
-<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/688355ca-956b-47c9-81dd-7775e22bad11" />
+
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/47202ecd-1946-4083-b636-976e0ba1a792" />
 <img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/1177a090-d83d-4476-b9e3-8b50435e5148" />
 <img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/792b848f-f113-46af-bbc4-1ea44b42aa1f" />
 <img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/f2a48415-707f-4b1f-9798-63758cc0138d" />
